@@ -2,6 +2,7 @@
 ## development release
 
 * testers who are already on the stable version no longer hear that their tester version is older when the stable version is updated. [#14](https://github.com/stickbear2015/prometheus/issues/14)
+* you're now emailed when your report's status changes, as well as when someone replies, if you gave an email address. spreport says so too. [#83](https://github.com/stickbear2015/prometheus/issues/83)
 
 ## version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
