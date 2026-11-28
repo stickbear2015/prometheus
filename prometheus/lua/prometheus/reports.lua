@@ -22,8 +22,8 @@ local KINDS = { bug = "A bug: something is wrong", suggestion = "A suggestion or
 local KIND_SHORT = { bug = "a bug", suggestion = "a suggestion", other = "something else" }
 
 -- When a report has no email address or character name (Kendal, 2026-11-26; wording approved).
-local NO_CONTACT_CHECK = "Without an email address or character name, you won't be told when someone replies, and we have no way to reach you if we need to ask you something or have you test a fix. You can still check for replies yourself: type spreports."
-local NO_CONTACT_SENT = " so you won't be told when someone replies, and we can't reach you to ask anything. Type spreports to check for replies yourself."
+local NO_CONTACT_CHECK = "Without an email address or character name, you won't be told when someone replies or its status changes, and we have no way to reach you if we need to ask you something or have you test a fix. You can still check for replies yourself: type spreports."
+local NO_CONTACT_SENT = " so you won't be told when someone replies or its status changes, and we can't reach you to ask anything. Type spreports to check for replies yourself."
 
 -- A tester code is set: the website then takes the email address and character name from the
 -- tester's own details, so the pack can't tell before sending.
@@ -145,7 +145,7 @@ function Reports_Send()
     if not output then return tell("Report not sent.") end
     if not has_debug(output) then return tell(DEBUG_MISSING) end
   end
-  local email = utils.inputbox("Your email address (optional)\n\nOnly so we can email you your private link and tell you when someone replies. Leave it empty if you'd rather not.", TITLE, "")
+  local email = utils.inputbox("Your email address (optional)\n\nOnly so we can email you your private link and tell you when someone replies or its status changes. Leave it empty if you'd rather not.", TITLE, "")
   if not email then return tell("Report not sent.") end
   title, details, output, email = trim(title), trim(details), trim(output), trim(email)
 
