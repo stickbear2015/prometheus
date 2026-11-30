@@ -1,10 +1,13 @@
 # Prometheus Soundpack Changes:
-## development release
+## Version 26.0.3
+This release brings important bug fixes and updates.
 
 * testers who are already on the stable version no longer hear that their tester version is older when the stable version is updated. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * you're now emailed when your report's status changes, as well as when someone replies, if you gave an email address. spreport says so too. [#83](https://github.com/stickbear2015/prometheus/issues/83)
+* the soundpack now warns you if it finds aliases, triggers, timers or variables in your world file, and asks whether to keep them. [#14](https://github.com/stickbear2015/prometheus/issues/14)
+* updating your world file no longer breaks your saved password. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 
-## version 26.0.2
+## Version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
 
 * adds a new updater. the soundpack checks for updates when you connect, and you can type spupdate to check any time. [#14](https://github.com/stickbear2015/prometheus/issues/14)
