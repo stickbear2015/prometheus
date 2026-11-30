@@ -6,6 +6,7 @@ This release brings important bug fixes and updates.
 * you're now emailed when your report's status changes, as well as when someone replies, if you gave an email address. spreport says so too. [#83](https://github.com/stickbear2015/prometheus/issues/83)
 * the soundpack now warns you if it finds aliases, triggers, timers or variables in your world file, and asks whether to keep them. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * updating your world file no longer breaks your saved password. [#14](https://github.com/stickbear2015/prometheus/issues/14)
+* updates now bring your copy of the changelog up to date, where it's always been. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
