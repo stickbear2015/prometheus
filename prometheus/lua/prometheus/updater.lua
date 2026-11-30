@@ -105,8 +105,24 @@ function Updater_Check(quiet)
   poll_every(POLL_SECONDS)
 end
 
+-- The updater's two boxes before a world file with the player's own additions is replaced.
+-- True to keep it. No is the default in both, and No in the second goes back to the first.
+local function keep_world(boxes)
+  while true do
+    tell(boxes[1])
+    if utils.msgbox(boxes[1], "Prometheus soundpack", "yesno", "?", 2) == "yes" then return true end
+    tell(boxes[2])
+    if utils.msgbox(boxes[2], "Prometheus soundpack", "yesno", "?", 2) == "yes" then return false end
+  end
+end
+
 local function checked(result)
+  local boxes = type(result.world_boxes) == "table" and #result.world_boxes == 2 and result.world_boxes
   if result.status == "update" and result.repair then
+    if boxes and keep_world(boxes) then
+      Updater_Install(true, "keepworld")
+      return
+    end
     -- Files changed outside the soundpack (edited pack files, or a world file with the player's
     -- own aliases, triggers, timers or variables) are put back without asking, before anything
     -- else, so nobody can keep them just by never typing spupdate (Kendal, 2026-11-23).
@@ -135,7 +151,11 @@ local function checked(result)
     tell(result.say)
     local answer = utils.msgbox(result.say .. "\n\nInstall it now?", "Prometheus soundpack update", "yesno", "?")
     if answer == "yes" then
-      Updater_Install()
+      if boxes and keep_world(boxes) then
+        Updater_Install(false, "keepworld")
+      else
+        Updater_Install()
+      end
     else
       tell("Not installed. Type spupdate whenever you want it.")
     end
