@@ -89,6 +89,9 @@ local function poll_every(seconds)
 end
 
 local function stop_polling()
+  -- MUSHclient won't delete a timer while it's running Updater_Poll, so switch it off too
+  -- (the next poll_every replaces it).
+  EnableTimer("UpdaterPoll", false)
   DeleteTimer("UpdaterPoll")
   Updater.waiting = nil
 end
