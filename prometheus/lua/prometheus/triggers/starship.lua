@@ -30,6 +30,11 @@ function Starship_In(name, line, wildcards)
   Note("[Camera] " .. wildcards[2] .. " (" .. wildcards[1] .. ")")
 end
 
+-- The external camera shows: *
+function Starship_TheExternalCameraShows(name, line, wildcards)
+  CurrentGlobalSound = PlayGlobalSound("Starship/Computer/CameraFeed.ogg")
+end
+
 -- You hear a humming noise *.
 function Starship_YouHearAHummingNoise(name, line, wildcards)
   if (wildcards[1] == "as the docking bay door opens") then
