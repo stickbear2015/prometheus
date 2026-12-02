@@ -7,6 +7,7 @@ This release brings important bug fixes and updates.
 * the soundpack now warns you if it finds aliases, triggers, timers or variables in your world file, and asks whether to keep them. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * updating your world file no longer breaks your saved password. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * updates now bring your copy of the changelog up to date, where it's always been. [#14](https://github.com/stickbear2015/prometheus/issues/14)
+* lines from the external camera that start with "the external camera shows", such as landing on or leaving an asteroid, now play the camera sound like other camera views. [#119](https://github.com/stickbear2015/prometheus/issues/119)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
