@@ -11,6 +11,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * spreports can now open reports with long titles, and if it breaks, it no longer fills the screen with a repeating error when something goes wrong. [#121](https://github.com/stickbear2015/prometheus/issues/121)
 * the star sound now plays for every star the computer detects in the sector, including several stars at once, instead of only some of the time. [#123](https://github.com/stickbear2015/prometheus/issues/123)
 * the telegram channel now actually has a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
+* if you choose to keep your world file because you added non-standard stuff to it, and the soundpack still repairs or updates other files, it now tells you your world file and your additions to it were kept. that line was confusing to begin with. [#127](https://github.com/stickbear2015/prometheus/issues/127)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports, new sounds and a few under the hood bug fixes found in 26.0.1!
