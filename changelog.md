@@ -13,7 +13,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * the telegram channel now actually has a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
 
 ## Version 26.0.2
-this version Brings an updater, all things reports, knew sounds and a few under the hood bug fixes found in 26.0.1!
+this version Brings an updater, all things reports, new sounds and a few under the hood bug fixes found in 26.0.1!
 
 * adds a new updater. the soundpack checks for updates when you connect, and you can type spupdate to check any time. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * makes updating the soundpack faster. [#14](https://github.com/stickbear2015/prometheus/issues/14)
@@ -32,7 +32,7 @@ This release brings almost 50 changes since the last release in february of 2025
 * modernizes the installer. [#7](https://github.com/stickbear2015/prometheus/issues/7)
 * the auto retyping plugin no longer loads by default, it's still available in the plugins directory, but users will have to load it themselves from the plugins dialog. [#18](https://github.com/stickbear2015/prometheus/issues/18)
 * updates asteroid sound to the one used in space. [#10](https://github.com/stickbear2015/prometheus/issues/10)
-* implements the proper response for the knew server side @lag feature, [#21](https://www.github.com/stickbear2015/prometheus/issues/21)
+* implements the proper response for the new server side @lag feature, [#21](https://www.github.com/stickbear2015/prometheus/issues/21)
 * at player request, replaces the engine sound with something hopefully more noticeable during large scale invasions and combat. [#29](https://www.github.com/stickbear2015/prometheus/issues/29)
 * adds org ooc sound. [#4](https://github.com/stickbear2015/prometheus/issues/4)
 * adds house ooc sound. [#32](https://github.com/stickbear2015/prometheus/issues/32)
