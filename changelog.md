@@ -1,6 +1,6 @@
 # Prometheus Soundpack Changes:
 ## Version 26.0.3
-This release brings important bug fixes and updates.
+This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
 
 * testers who are already on the stable version no longer hear that their tester version is older when the stable version is updated. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * you're now emailed when your report's status changes, as well as when someone replies, if you gave an email address. spreport says so too. [#83](https://github.com/stickbear2015/prometheus/issues/83)
@@ -8,6 +8,7 @@ This release brings important bug fixes and updates.
 * updating your world file no longer breaks your saved password. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * updates now bring your copy of the changelog up to date, where it's always been. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * lines from the external camera that start with "the external camera shows", such as landing on or leaving an asteroid, now play the camera sound like other camera views. [#119](https://github.com/stickbear2015/prometheus/issues/119)
+* spreports can now open reports with long titles, and if it breaks, it no longer fills the screen with a repeating error when something goes wrong. [#121](https://github.com/stickbear2015/prometheus/issues/121)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
