@@ -46,6 +46,13 @@
 
 <trigger
   enabled="y"
+  match="The external camera shows: *"
+  sequence="100"
+  script="Starship_TheExternalCameraShows"
+></trigger>
+
+<trigger
+  enabled="y"
   match="You hear a humming noise *."
   omit_from_output="y"
   sequence="100"
