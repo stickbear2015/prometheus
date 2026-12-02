@@ -78,7 +78,7 @@ SECTOR_DETECTIONS = {
   { has = "shipwreck", sound = "Starship/Computer/Shipwreck" },
   { has = "planet", sound = "Starship/Computer/Planet" },
   { has = "spacestation", sound = "Starship/Computer/SpaceStation" },
-  { has_lower = " star ", sound = "Starship/Computer/Star" },
+  { has_lower = "%f[%a]stars?%f[%A]", sound = "Starship/Computer/Star" },  -- "a Star", "a star,", "sixteen Stars"; not "starship"
   { has = "derelict starship", sound = "Starship/Derelicts/AlienStarship" },
   { has = "asteroid", sound = "Starship/Computer/Asteroid" },
   { has = "debris", sound = "Starship/Computer/Debris" },
