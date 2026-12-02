@@ -13,6 +13,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * the telegram channel now actually has a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
 * if you choose to keep your world file because you added non-standard stuff to it, and the soundpack still repairs or updates other files, it now tells you your world file and your additions to it were kept. that line was confusing to begin with. [#127](https://github.com/stickbear2015/prometheus/issues/127)
 * the shipwreck detection sound has been replaced, since it sounded just like the computer's announce sound and got lost under it. [#129](https://github.com/stickbear2015/prometheus/issues/129)
+* at player request, the commpipe channel has a new sound. [#131](https://github.com/stickbear2015/prometheus/issues/131)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports, new sounds and a few under the hood bug fixes found in 26.0.1!
