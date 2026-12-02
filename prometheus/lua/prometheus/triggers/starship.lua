@@ -30,6 +30,11 @@ function Starship_In(name, line, wildcards)
   Note("[Camera] " .. wildcards[2] .. " (" .. wildcards[1] .. ")")
 end
 
+-- The external camera shows: *
+function Starship_TheExternalCameraShows(name, line, wildcards)
+  CurrentGlobalSound = PlayGlobalSound("Starship/Computer/CameraFeed.ogg")
+end
+
 -- You hear a humming noise *.
 function Starship_YouHearAHummingNoise(name, line, wildcards)
   if (wildcards[1] == "as the docking bay door opens") then
@@ -73,7 +78,7 @@ SECTOR_DETECTIONS = {
   { has = "shipwreck", sound = "Starship/Computer/Shipwreck" },
   { has = "planet", sound = "Starship/Computer/Planet" },
   { has = "spacestation", sound = "Starship/Computer/SpaceStation" },
-  { has_lower = " star ", sound = "Starship/Computer/Star" },
+  { has_lower = "%f[%a]stars?%f[%A]", sound = "Starship/Computer/Star" },  -- "a Star", "a star,", "sixteen Stars"; not "starship"
   { has = "derelict starship", sound = "Starship/Derelicts/AlienStarship" },
   { has = "asteroid", sound = "Starship/Computer/Asteroid" },
   { has = "debris", sound = "Starship/Computer/Debris" },
