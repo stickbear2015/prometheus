@@ -10,10 +10,10 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * lines from the external camera that start with "the external camera shows", such as landing on or leaving an asteroid, now play the camera sound like other camera views. [#119](https://github.com/stickbear2015/prometheus/issues/119)
 * spreports can now open reports with long titles, and if it breaks, it no longer fills the screen with a repeating error when something goes wrong. [#121](https://github.com/stickbear2015/prometheus/issues/121)
 * the star sound now plays for every star the computer detects in the sector, including several stars at once, instead of only some of the time. [#123](https://github.com/stickbear2015/prometheus/issues/123)
-* the telegram channel now actually  has  a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
+* the telegram channel now actually has a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
 
 ## Version 26.0.2
-this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
+this version Brings an updater, all things reports, knew sounds and a few under the hood bug fixes found in 26.0.1!
 
 * adds a new updater. the soundpack checks for updates when you connect, and you can type spupdate to check any time. [#14](https://github.com/stickbear2015/prometheus/issues/14)
 * makes updating the soundpack faster. [#14](https://github.com/stickbear2015/prometheus/issues/14)
@@ -30,13 +30,13 @@ this version Brings an updater, all things reports,  knew sounds and a few under
 This release brings almost 50 changes since the last release in february of 2025, and is now maintained by Kendal Hamilton.
 
 * modernizes the installer. [#7](https://github.com/stickbear2015/prometheus/issues/7)
-*   the auto retyping plugin no longer  loads by default, it's still available in the plugins directory, but users will have to load it themselves from the plugins dialog. [#18](https://github.com/stickbear2015/prometheus/issues/18)
+* the auto retyping plugin no longer loads by default, it's still available in the plugins directory, but users will have to load it themselves from the plugins dialog. [#18](https://github.com/stickbear2015/prometheus/issues/18)
 * updates asteroid sound to the one used in space. [#10](https://github.com/stickbear2015/prometheus/issues/10)
 * implements the proper response for the knew server side @lag feature, [#21](https://www.github.com/stickbear2015/prometheus/issues/21)
 * at player request, replaces the engine sound with something hopefully more noticeable during large scale invasions and combat. [#29](https://www.github.com/stickbear2015/prometheus/issues/29)
 * adds org ooc sound. [#4](https://github.com/stickbear2015/prometheus/issues/4)
-* adds house  ooc sound. [#32](https://github.com/stickbear2015/prometheus/issues/32)
-* drastically reduces the sounds directory size by killing all unnecessary silence at the beginning  and end of files. note: this may have caused other undesirable issues with sounds, these edge cases will be fixed in a future version. [#36](https://github.com/stickbear2015/prometheus/issues/36)
+* adds house ooc sound. [#32](https://github.com/stickbear2015/prometheus/issues/32)
+* drastically reduces the sounds directory size by killing all unnecessary silence at the beginning and end of files. note: this may have caused other undesirable issues with sounds, these edge cases will be fixed in a future version. [#36](https://github.com/stickbear2015/prometheus/issues/36)
 * replaces locked on you sound, for those that have announcement of enemy locks enabled. [#40](https://github.com/stickbear2015/prometheus/issues/40)
 * modernizes the pack, so things are easier to find, and update. [#44](https://github.com/stickbear2015/prometheus/issues/44)
 * fixes some sounds not playing, especially when quote marks were present. [#44](https://github.com/stickbear2015/prometheus/issues/44)
@@ -81,27 +81,27 @@ This release brings almost 50 changes since the last release in february of 2025
 ## Version 25.2.1
 
 * Hopefully fixed more broken stuff.
-  My thanks to Kira Andrews for all her help in tracking down bugs.
+My thanks to Kira Andrews for all her help in tracking down bugs.
 * The repair sound should no longer play twice when you begin repairs on a mining vehicle.
 * The notification sound for material packs should now play even if there are more than one of them present.
 * Game change notifications are no longer omitted from the output window.
 * Also notification sounds have been added for holloween pumpkins, christmas Bells, and chocolate boxes.
 * The word, input should no longer trigger its sound when it shouldn't.
-  I'm still trying to track down why the words wear, and remove play their sounds when they shouldn't.
+I'm still trying to track down why the words wear, and remove play their sounds when they shouldn't.
 
 ## Version 24.10.1
 
-* Hopefully fixed a lot of broken stuff.  Including, but limited to the teleportation and phasing sound mixups.
-  In fact, that is primarily what this release is. a bug fix release. Please let me know if anything is still broken.
+* Hopefully fixed a lot of broken stuff. Including, but limited to the teleportation and phasing sound mixups.
+ In fact, that is primarily what this release is. a bug fix release. Please let me know if anything is still broken.
 * My thanks to the red breasted robin for helping me out with some new room sounds, and the addition of a bunch of new helpful aliases.
-  I guess I owe him a big bag of bird seed or something. grins.
+ I guess I owe him a big bag of bird seed or something. grins.
 
 ## Version 23.5.1
-This update includes a lot of under the hood changes to allow me  to work more effectively on new sounds and features.
+This update includes a lot of under the hood changes to allow me to work more effectively on new sounds and features.
 Future releases will also include some changes like these. Maybe you will notice some small performance improvements, or new bugs that come up.
 I'm going to try for smaller updates on a more regular basis with shorter update cycles.
 Changes in this update:
-* Changed the version number to a system kind of  like the one NVDA uses, as I thought it would be easier to understand for you guys, and easier for me to change each time. Seeing as it comes out as, year.month.UpdateNumber
+* Changed the version number to a system kind of like the one NVDA uses, as I thought it would be easier to understand for you guys, and easier for me to change each time. Seeing as it comes out as, year.month.UpdateNumber
 * Introducing the sphelp alias. This will be your goto destination for any help related to this soundpack.
 * Replaced mushreader with a more modern plugin utilizing tolk or SAPI for speech output. see 'sphelp tts' for more information.
 * Updated Channel history plugin. See 'sphelp channel_history' for more information.
@@ -116,7 +116,7 @@ Changes in this update:
 
 ## Version 21.8.7
 * Added a Commpipe filter for harvesting and the like. It is enabled by default, but can be turned off if desired with Alt+Shift+H.
-* Added a feature that speaks the target of the sniper rifle in addition to the click sound.  It is off by default, but can be enabled with, Alt+T.
+* Added a feature that speaks the target of the sniper rifle in addition to the click sound. It is off by default, but can be enabled with, Alt+T.
 * Redesigned some of the sounds for the pearl diving activity in an effort to make it more immersive.
 * Fixed charging and status display related sounds for vehicles.
 * Fixed the issue with the autoRetyping plugin, and pressing enter to pick up all available artifacts. It should work fine now, even with that plugin enabled.
@@ -136,23 +136,23 @@ Changes in this update:
 
 ## Version 21.8.4
 * Finally fixed the room ambiance issues with the Obliterator now that I own one, and thus, could do the necessary testing.
-  This will hopefully also fix other ship models setup the same way.
+ This will hopefully also fix other ship models setup the same way.
 * Added sounds for filling canteens with water.
 * Fixed the room ambience for the lake areas on planets.
 
 ## Version 21.8.3
 * Added the capability to update the Soundpack with the spupdate command from this version forward.
-  The normal Executable installer will stil continue to be made available at the usual link for first time installs.
-* Added sounds for the Medkits.  My thanks to George Rojas for helping out with this, and contributing code to the updater program.
+ The normal Executable installer will stil continue to be made available at the usual link for first time installs.
+* Added sounds for the Medkits. My thanks to George Rojas for helping out with this, and contributing code to the updater program.
 * Moved the skill improvement sounds over from text triggers to OOB. 
 * Added sounds for the debris refinery on starships.
 * Changed phasing sounds slightly to make the background ambiance of the old location stop as the phasing process begins,
-  so it doesn't sound like the the character is still in the old location.
+ so it doesn't sound like the the character is still in the old location.
 * Groups of two or more creature corpses should no longer growl at you.
 
 ## Version 21.8.2
-* Added ambiance and  door sounds for apartments and house areas.
-* changed the keystroke for hunger and thurst from alt+, to alt+. since the old keystroke seemed to be  conflicting with some of the navigation keystrokes.
+* Added ambiance and door sounds for apartments and house areas.
+* changed the keystroke for hunger and thurst from alt+, to alt+. since the old keystroke seemed to be conflicting with some of the navigation keystrokes.
 * Added a hotkeys command. It sends a list of the soundpack hotkeys to the output window. Useful if you need a quick reminder of the available keystrokes.
 * Added a buffer for recently added news articles.
 * Added a buffer for HyperNet browser notifications. Things such as new mail, forum posts, etcedra.
@@ -217,7 +217,7 @@ Changes in this update:
 * Removed self-voicing sounds.
 ## Version 21.8.7
 * Added a Commpipe filter for harvesting and the like. It is enabled by default, but can be turned off if desired with Alt+Shift+H.
-* Added a feature that speaks the target of the sniper rifle in addition to the click sound.  It is off by default, but can be enabled with, Alt+T.
+* Added a feature that speaks the target of the sniper rifle in addition to the click sound. It is off by default, but can be enabled with, Alt+T.
 * Redesigned some of the sounds for the pearl diving activity in an effort to make it more immersive.
 * Fixed charging and status display related sounds for vehicles.
 * Fixed the issue with the autoRetyping plugin, and pressing enter to pick up all available artifacts. It should work fine now, even with that plugin enabled.
@@ -237,23 +237,23 @@ Changes in this update:
 
 ## Version 21.8.4
 * Finally fixed the room ambiance issues with the Obliterator now that I own one, and thus, could do the necessary testing.
-  This will hopefully also fix other ship models setup the same way.
+ This will hopefully also fix other ship models setup the same way.
 * Added sounds for filling canteens with water.
 * Fixed the room ambience for the lake areas on planets.
 
 ## Version 21.8.3
 * Added the capability to update the Soundpack with the spupdate command from this version forward.
-  The normal Executable installer will stil continue to be made available at the usual link for first time installs.
-* Added sounds for the Medkits.  My thanks to George Rojas for helping out with this, and contributing code to the updater program.
+ The normal Executable installer will stil continue to be made available at the usual link for first time installs.
+* Added sounds for the Medkits. My thanks to George Rojas for helping out with this, and contributing code to the updater program.
 * Moved the skill improvement sounds over from text triggers to OOB. 
 * Added sounds for the debris refinery on starships.
 * Changed phasing sounds slightly to make the background ambiance of the old location stop as the phasing process begins,
-  so it doesn't sound like the the character is still in the old location.
+ so it doesn't sound like the the character is still in the old location.
 * Groups of two or more creature corpses should no longer growl at you.
 
 ## Version 21.8.2
-* Added ambiance and  door sounds for apartments and house areas.
-* changed the keystroke for hunger and thurst from alt+, to alt+. since the old keystroke seemed to be  conflicting with some of the navigation keystrokes.
+* Added ambiance and door sounds for apartments and house areas.
+* changed the keystroke for hunger and thurst from alt+, to alt+. since the old keystroke seemed to be conflicting with some of the navigation keystrokes.
 * Added a hotkeys command. It sends a list of the soundpack hotkeys to the output window. Useful if you need a quick reminder of the available keystrokes.
 * Added a buffer for recently added news articles.
 * Added a buffer for HyperNet browser notifications. Things such as new mail, forum posts, etcedra.
