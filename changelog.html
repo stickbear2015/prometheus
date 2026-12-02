@@ -1,6 +1,8 @@
 <h1 id="prometheus-soundpack-changes">Prometheus Soundpack Changes:</h1>
 <h2 id="version-26.0.3">Version 26.0.3</h2>
-<p>This release brings important bug fixes and updates.</p>
+<p>This release brings important bug fixes and updates, fixes a couple
+longstanding bugs, a few channels with missing sounds now have sounds
+and more!</p>
 <ul>
 <li>testers who are already on the stable version no longer hear that
 their tester version is older when the stable version is updated. <a
@@ -17,9 +19,33 @@ href="https://github.com/stickbear2015/prometheus/issues/14">#14</a></li>
 <li>updates now bring your copy of the changelog up to date, where it’s
 always been. <a
 href="https://github.com/stickbear2015/prometheus/issues/14">#14</a></li>
+<li>lines from the external camera that start with “the external camera
+shows”, such as landing on or leaving an asteroid, now play the camera
+sound like other camera views. <a
+href="https://github.com/stickbear2015/prometheus/issues/119">#119</a></li>
+<li>spreports can now open reports with long titles, and if it breaks,
+it no longer fills the screen with a repeating error when something goes
+wrong. <a
+href="https://github.com/stickbear2015/prometheus/issues/121">#121</a></li>
+<li>the star sound now plays for every star the computer detects in the
+sector, including several stars at once, instead of only some of the
+time. <a
+href="https://github.com/stickbear2015/prometheus/issues/123">#123</a></li>
+<li>the telegram channel now actually has a sound. <a
+href="https://github.com/stickbear2015/prometheus/issues/125">#125</a></li>
+<li>if you choose to keep your world file because you added non-standard
+stuff to it, and the soundpack still repairs or updates other files, it
+now tells you your world file and your additions to it were kept. that
+line was confusing to begin with. <a
+href="https://github.com/stickbear2015/prometheus/issues/127">#127</a></li>
+<li>the shipwreck detection sound has been replaced, since it sounded
+just like the computer’s announce sound and got lost under it. <a
+href="https://github.com/stickbear2015/prometheus/issues/129">#129</a></li>
+<li>at player request, the commpipe channel has a new sound. <a
+href="https://github.com/stickbear2015/prometheus/issues/131">#131</a></li>
 </ul>
 <h2 id="version-26.0.2">Version 26.0.2</h2>
-<p>this version Brings an updater, all things reports, knew sounds and a
+<p>this version Brings an updater, all things reports, new sounds and a
 few under the hood bug fixes found in 26.0.1!</p>
 <ul>
 <li>adds a new updater. the soundpack checks for updates when you
@@ -67,7 +93,7 @@ themselves from the plugins dialog. <a
 href="https://github.com/stickbear2015/prometheus/issues/18">#18</a></li>
 <li>updates asteroid sound to the one used in space. <a
 href="https://github.com/stickbear2015/prometheus/issues/10">#10</a></li>
-<li>implements the proper response for the knew server side <span
+<li>implements the proper response for the new server side <span
 class="citation" data-cites="lag">@lag</span> feature, <a
 href="https://www.github.com/stickbear2015/prometheus/issues/21">#21</a></li>
 <li>at player request, replaces the engine sound with something

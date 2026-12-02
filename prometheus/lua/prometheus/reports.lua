@@ -96,6 +96,9 @@ function Reports_Poll()
   else
     return
   end
+  -- MUSHclient won't delete a timer while it's running this function, so switch it off
+  -- instead (the next AddTimer replaces it). Off first, so an error below can't repeat.
+  EnableTimer("ReportsPoll", false)
   DeleteTimer("ReportsPoll")
   local after = Reports.after
   Reports.waiting, Reports.after = false, nil
@@ -242,7 +245,10 @@ local function show(number)
     end
     local heading = (r.label or "") .. ": " .. (r.title or "")
     local text = string.gsub(table.concat(lines, "\n"), "\r?\n", "\r\n")
-    utils.editbox(heading, heading, text, nil, nil, { read_only = true })
+    -- MUSHclient refuses a box title over 100 characters (and a message over 1000), so the
+    -- window title is just "Tester report 13"; the whole heading is the first thing in the box.
+    local title = (r.label and r.label ~= "") and r.label or ("Report " .. number)
+    utils.editbox(string.sub(heading, 1, 1000), string.sub(title, 1, 100), text, nil, nil, { read_only = true })
     if r.closed then
       return tell("This report is closed, so it can't take any more replies. If there's more to say, or something new, please send a new report.")
     end
