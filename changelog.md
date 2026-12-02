@@ -10,6 +10,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * lines from the external camera that start with "the external camera shows", such as landing on or leaving an asteroid, now play the camera sound like other camera views. [#119](https://github.com/stickbear2015/prometheus/issues/119)
 * spreports can now open reports with long titles, and if it breaks, it no longer fills the screen with a repeating error when something goes wrong. [#121](https://github.com/stickbear2015/prometheus/issues/121)
 * the star sound now plays for every star the computer detects in the sector, including several stars at once, instead of only some of the time. [#123](https://github.com/stickbear2015/prometheus/issues/123)
+* the telegram channel now actually  has  a sound. [#125](https://github.com/stickbear2015/prometheus/issues/125)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports,  knew sounds and a few under the hood bug fixes found in 26.0.1!
