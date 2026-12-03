@@ -3,6 +3,8 @@
 
 * spreport now is more particular about what it asks for to ensure we get the info we need without having to chase people. [#147](https://github.com/stickbear2015/prometheus/issues/147)
 * fishing now has sounds! Go forth and fish! [#150](https://github.com/stickbear2015/prometheus/issues/150)
+* the roundtime sound now plays for every roundtime, "wait 1 minute and 20 seconds" now plays the cancel sound too. [#153](https://github.com/stickbear2015/prometheus/issues/153)
+
 
 
 ## Version 26.0.3
