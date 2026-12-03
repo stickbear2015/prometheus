@@ -27,6 +27,9 @@ function OnPluginInstall()
   -- If MUSHclient was just restarted by an update, say how it went (issue #14). A moment
   -- later, so the speech plugin is loaded.
   DoAfterSpecial(3, "Updater_StartupReport()", sendto.script)
+  -- If this copy was loaded by a reload after an update, say so and tidy the update log
+  -- (issue #138). A moment later, so LuaAudio has written how the reload went.
+  DoAfterSpecial(0.5, "Updater_AfterReload()", sendto.script)
 end
 
 function OnPluginClose() SaveConfig() end
