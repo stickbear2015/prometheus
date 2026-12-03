@@ -27,7 +27,7 @@ local KIND_TEXT = { bug = KINDS.bug, suggestion = KINDS.suggestion, other = "Som
 -- Short words for the kind in the spreports list (Kendal, 2026-11-26).
 local KIND_SHORT = { bug = "a bug", suggestion = "a suggestion", other = "something else" }
 
--- The bug choices, in order (Kendal and Cary, 2026-12-03): the website's code for each, its words,
+-- The bug choices, in order (Kendal, 2026-12-03): the website's code for each, its words,
 -- whether it needs the game output with spdebug lines, and the extra box it asks for.
 local PROBLEMS = {
   { code = "nosound", text = "A sound didn't play", output = true },
