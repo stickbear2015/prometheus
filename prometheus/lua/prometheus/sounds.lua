@@ -358,7 +358,9 @@ elseif line == "#$#soundpack fishing | retrieve" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishReel.ogg")
 elseif line == "#$#soundpack fishing | land" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishLand.ogg")
+-- The fish tiring has no sound; the reel sound plays when the player reels (2026-12-03).
 elseif line == "#$#soundpack fishing | tire" then
+elseif line == "#$#soundpack fishing | reel" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishReel.ogg")
 elseif line == "#$#soundpack fishing | jump" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishLeap.ogg")
