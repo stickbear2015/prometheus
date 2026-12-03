@@ -10,7 +10,8 @@ SoundpackDebug = false
 
 function ToggleSoundpackDebug()
   SoundpackDebug = not SoundpackDebug
-  EnableTrigger("DebugNoTrigger", SoundpackDebug)
+  -- The update log (issue #138) needs it too while an update installs.
+  EnableTrigger("DebugNoTrigger", (SoundpackDebug or UpdateLogging) and true or false)
   CurrentGlobalSound = PlayGlobalSound("General/Misc/Switch.ogg")
   if SoundpackDebug then
     Execute("tts_interrupt Debug on: showing what the soundpack does with each line.")
