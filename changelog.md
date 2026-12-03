@@ -16,6 +16,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * at player request, the commpipe channel has a new sound. [#131](https://github.com/stickbear2015/prometheus/issues/131)
 * room and ship descriptions that say "tucked away" no longer play the sound for putting away what's in your hands. [#135](https://github.com/stickbear2015/prometheus/issues/135)
 * after an update, the soundpack now properly reloads its new files and says "soundpack reloaded." when it's done. if it ever can't, it tells you to restart MUSHclient, and which file to include if you report it. [#138](https://github.com/stickbear2015/prometheus/issues/138)
+* when an update needs mushclient to close, it now asks whether to close it now. yes closes it and starts it again by itself; no finishes the update the next time you close mushclient. updates can no longer get stuck offering the same file at every login, and when a file can't be replaced you're told why. [#142](https://github.com/stickbear2015/prometheus/issues/142)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports, new sounds and a few under the hood bug fixes found in 26.0.1!
