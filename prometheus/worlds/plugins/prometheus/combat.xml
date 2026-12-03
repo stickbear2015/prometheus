@@ -531,7 +531,8 @@
 
 <trigger
   enabled="y"
-  match="* tuck*away *"
+  match="^(.+) tucks? away (.+) hands?\.\)?$"
+  regexp="y"
   sequence="100"
   script="Combat_TuckAway"
 ></trigger>
