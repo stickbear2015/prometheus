@@ -1,4 +1,6 @@
 # Prometheus Soundpack Changes:
+## Version 26.0.4 (in Development)
+
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
 
