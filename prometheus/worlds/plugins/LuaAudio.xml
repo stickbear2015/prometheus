@@ -377,7 +377,23 @@ end
 function ReloadPluginSoon(id)
   id = tostring(id or "")
   if not string.match(id, "^%x+$") or not IsPluginInstalled(id) then return end
-  DoAfterSpecial(0.5, 'ReloadPlugin("' .. id .. '")', sendto.script)
+  DoAfterSpecial(0.5, 'ReloadPluginNow("' .. id .. '")', sendto.script)
+end
+
+-- The timer's work. After an update, MUSHclient's answer goes in the soundpack's update log
+-- (pack issue #138), but only while that log is there: a reload that works deletes it again.
+function ReloadPluginNow(id)
+  local result = ReloadPlugin(id)
+  local log = GetInfo(66) .. "worlds\\plugins\\state\\updater-pack-log.txt"
+  local f = io.open(log, "rb")
+  if f then
+    f:close()
+    f = io.open(log, "ab")
+    if f then
+      f:write(os.date("!%Y-%m-%d %H:%M:%S UTC") .. " LuaAudio: reloaded the soundpack: result " .. tostring(result) .. "\r\n")
+      f:close()
+    end
+  end
 end
 
 ppi.Expose("init", OnPluginInstall)

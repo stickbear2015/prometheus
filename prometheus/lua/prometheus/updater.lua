@@ -28,6 +28,9 @@ local PORT_FILE = STATE .. "updater-port.txt"
 local CODE_FILE = STATE .. "updater-tester.dat"
 local APPEAL_FILE = STATE .. "updater-appeal.json"
 local WORDS_FILE = STATE .. "updater-words.json"
+local LOG_FILE = STATE .. "updater-log.txt"               -- the updater's own log
+local PACK_LOG = STATE .. "updater-pack-log.txt"          -- the pack's lines during an update
+local RELOAD_MARK = STATE .. "updater-reloading.txt"      -- a reload after an update is under way
 
 local Updater = { waiting = nil, progress_seen = 0, started = 0, quiet = false, forced = false }
 
@@ -67,6 +70,72 @@ function Updater_StartupReport()
   f:close()
   os.remove(RESULT_FILE)
   if text ~= "" then tell(text) end
+end
+
+-- ---------- the quiet log during an update (issue #138) ----------
+-- While an update installs, the pack writes what it does to PACK_LOG: its spdebug lines (see
+-- debug.lua; nothing is shown or spoken, and spdebug itself isn't changed) and each step of the
+-- reload afterwards. If everything works the log is deleted. If not, it's added to the
+-- updater's own log, and the player is told where that is, for their report.
+UpdateLogging = false
+
+function UpdateLog_Write(text)
+  local f = io.open(PACK_LOG, "ab")
+  if not f then return end
+  f:write(os.date("!%Y-%m-%d %H:%M:%S UTC") .. " pack: " .. string.gsub(tostring(text), "[\r\n]+", " ") .. "\r\n")
+  f:close()
+end
+
+local function update_log_start()
+  os.remove(PACK_LOG)
+  UpdateLogging = true
+  EnableTrigger("DebugNoTrigger", true)
+end
+
+-- keep: add the pack's lines to the updater's log for a report; otherwise they're thrown away.
+local function update_log_finish(keep)
+  UpdateLogging = false
+  EnableTrigger("DebugNoTrigger", SoundpackDebug and true or false)
+  if keep then
+    local text = read_all(PACK_LOG)
+    local f = text and io.open(LOG_FILE, "ab")
+    if f then
+      f:write(text)
+      f:close()
+    end
+  end
+  os.remove(PACK_LOG)
+end
+
+local DIDNT_RELOAD = "The soundpack's files were updated, but the soundpack didn't reload, so it's still using the old ones. Please close MUSHclient and open it again. If you report this, include the contents of the file mushclient\\worlds\\plugins\\state\\updater-log.txt."
+
+local function reload_failed(why)
+  os.remove(RELOAD_MARK)
+  UpdateLog_Write(why)
+  update_log_finish(true)
+  tell(DIDNT_RELOAD)
+end
+
+-- Five seconds after asking for the reload. A reloaded soundpack is a new copy, and this timer
+-- went with the old one; so if it runs at all, the old copy is still the one running.
+function Updater_ReloadFailed()
+  reload_failed("still the old copy 5 seconds after asking for the reload: it didn't happen")
+end
+
+-- Run by the new copy just after it loads. The mark says a reload after an update was asked
+-- for, when, and what the updater said about its own log: "forget" (delete it now), "keep"
+-- (it names files kept for the player), or nothing (an older updater, which deleted it itself).
+function Updater_AfterReload()
+  local text = read_all(RELOAD_MARK)
+  if not text then return end
+  os.remove(RELOAD_MARK)
+  local at, word = string.match(text, "^(%d+) ?(%a*)")
+  os.remove(PACK_LOG)
+  if word == "forget" then os.remove(LOG_FILE) end
+  -- A mark left from long ago (MUSHclient closed in the middle) is cleared without a word.
+  if at and os.time() - tonumber(at) <= 60 then
+    tell("Soundpack reloaded.")
+  end
 end
 
 local function start_updater(command)
@@ -204,6 +273,9 @@ function Updater_Install(forced, mode)
   local command = "install"
   if mode and mode ~= "install" and string.match(mode, "^%a+$") then command = "install " .. mode end
   if not start_updater(command) then return end
+  update_log_start()
+  Updater.reload = nil
+  UpdateLog_Write("install started: " .. command .. (Updater.forced and " (on its own)" or ""))
   Updater.waiting, Updater.progress_seen, Updater.started = "install", 0, os.time()
   if not Updater.forced then tell("Installing the soundpack update.") end
   poll_every(POLL_SECONDS)
@@ -214,15 +286,28 @@ end
 -- a moment later. Until then, the connection to the reloaded LuaAudio is renewed, so sounds
 -- keep working even if the reload can't happen (an older LuaAudio without ReloadPluginSoon).
 local LUAAUDIO = "aedf0cb0be5bf045860d54b7"
-local function reload_plugins()
+-- word: what the updater said about its log on its "reload" line (see Updater_AfterReload).
+local function reload_plugins(word)
   local me = GetPluginID()
   for _, id in ipairs(GetPluginList() or {}) do
-    if id ~= me then ReloadPlugin(id) end
+    if id ~= me then
+      local name = GetPluginInfo(id, 1) or id
+      UpdateLog_Write("reloading plugin " .. tostring(name) .. ": result " .. tostring(ReloadPlugin(id)))
+    end
   end
   Audio = PPI.Load(LUAAUDIO) or Audio
-  if CallPlugin(LUAAUDIO, "ReloadPluginSoon", me) ~= error_code.eOK then
-    tell("The soundpack's files were updated, but the soundpack couldn't reload itself. Please close MUSHclient and open it again.")
+  local f = io.open(RELOAD_MARK, "wb")
+  if f then
+    f:write(os.time() .. " " .. (word or ""))
+    f:close()
   end
+  local asked = CallPlugin(LUAAUDIO, "ReloadPluginSoon", me)
+  UpdateLog_Write("asked LuaAudio to reload the soundpack: result " .. tostring(asked))
+  if asked ~= error_code.eOK then
+    reload_failed("LuaAudio couldn't be asked to reload the soundpack")
+    return
+  end
+  DoAfterSpecial(5, "Updater_ReloadFailed()", sendto.script)
 end
 
 local function read_progress()
@@ -239,21 +324,30 @@ end
 
 local function progressed(lines)
   local spoken = {}
-  local finished, reload, close = false, false, nil
+  local finished, close, failed = false, nil, false
   for _, line in ipairs(lines) do
+    UpdateLog_Write("updater said: " .. line)
     local kind, text = string.match(line, "^(%a+)|(.*)$")
     if kind == "reload" then
-      reload = true
+      -- Kept between reads (issue #138): the updater tells the website about the update between
+      -- writing "reload" and "done", so the two lines usually arrive in different reads, and the
+      -- reload used to be forgotten by the time "done" came.
+      Updater.reload = text
     elseif kind then
       if text ~= "" then
         Note(text)
         table.insert(spoken, text)
       end
       if kind == "done" or kind == "error" then finished = true end
+      if kind == "error" then failed = true end
       if kind == "close" then close = text end
     end
   end
   if #spoken > 0 then Execute("tts_interrupt " .. one_line(table.concat(spoken, " "))) end
+  if close then
+    -- MUSHclient closes and the updater finishes the rest, keeping its own log if that fails.
+    update_log_finish(false)
+  end
   if close and Updater.forced then
     -- A world file reset: save the world (so MUSHclient doesn't stop to ask), then close.
     -- The updater waits for it, rebuilds the world file and starts MUSHclient again.
@@ -266,7 +360,13 @@ local function progressed(lines)
     utils.msgbox(close, "Prometheus soundpack update", "ok", "i")
   elseif finished then
     stop_polling()
-    if reload then reload_plugins() end
+    local reload = Updater.reload
+    Updater.reload = nil
+    if reload and not failed then
+      reload_plugins(reload)
+    else
+      update_log_finish(failed)
+    end
   end
 end
 
@@ -315,6 +415,8 @@ function Updater_Poll()
     progressed(read_progress())
     if Updater.waiting and os.time() - Updater.started > 1800 then
       stop_polling()
+      UpdateLog_Write("gave up waiting for the updater after 30 minutes")
+      update_log_finish(true)
       tell("The update is taking a long time. If nothing happens, type spupdate again.")
     end
   else
