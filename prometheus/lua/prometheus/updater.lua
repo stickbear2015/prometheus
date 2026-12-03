@@ -31,6 +31,7 @@ local WORDS_FILE = STATE .. "updater-words.json"
 local LOG_FILE = STATE .. "updater-log.txt"               -- the updater's own log
 local PACK_LOG = STATE .. "updater-pack-log.txt"          -- the pack's lines during an update
 local RELOAD_MARK = STATE .. "updater-reloading.txt"      -- a reload after an update is under way
+local CLOSE_ASKED = STATE .. "updater-close.txt"          -- the player said Yes to closing MUSHclient
 
 local Updater = { waiting = nil, progress_seen = 0, started = 0, quiet = false, forced = false }
 
@@ -231,6 +232,9 @@ local function checked(result)
     else
       tell("Not installed. Type spupdate whenever you want it.")
     end
+  elseif result.status == "waiting" then
+    -- An earlier update is still waiting for MUSHclient to close. Said even at the quiet check.
+    tell(result.say)
   elseif result.status == "paused" then
     -- Updates are paused until something is done (the updater says what). Said even at the
     -- quiet check when connecting.
@@ -355,9 +359,23 @@ local function progressed(lines)
     tell("Closing MUSHclient now. It will start again by itself in a moment.")
     DoAfterSpecial(3, 'DoCommand("Save") DoCommand("ExitClient")', sendto.script)
   elseif close then
-    -- The rest needs MUSHclient closed; the updater waits, finishes and starts it again.
+    -- The rest needs MUSHclient closed; the updater waits, finishes and starts it again. The
+    -- player chooses whether that's now (Shane, 2026-12-03, after stable report 15: an OK box
+    -- read as "OK closes it", and nothing happened). Yes saves and closes MUSHclient, and tells
+    -- the updater, which ends a MUSHclient stuck closing after 30 seconds. No: the update
+    -- finishes whenever MUSHclient is next closed.
     stop_polling()
-    utils.msgbox(close, "Prometheus soundpack update", "ok", "i")
+    if utils.msgbox(close, "Prometheus soundpack update", "yesno", "?") == "yes" then
+      local f = io.open(CLOSE_ASKED, "wb")
+      if f then
+        f:write(os.time())
+        f:close()
+      end
+      tell("Closing MUSHclient now. It will start again by itself in a moment.")
+      DoAfterSpecial(3, 'DoCommand("Save") DoCommand("ExitClient")', sendto.script)
+    else
+      tell("The update will finish the next time you close MUSHclient.")
+    end
   elseif finished then
     stop_polling()
     local reload = Updater.reload
