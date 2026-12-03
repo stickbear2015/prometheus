@@ -351,6 +351,32 @@ CurrentRoomSound = PlayRoomSound("Vehicle/Transport.ogg")
 elseif line == "#$#soundpack misc | vehicle | mining | return_begin" then
 elseif line == "#$#soundpack misc | vehicle | mining | return_complete" then
 
+-- Fishing sounds (2026-12-03).
+elseif line == "#$#soundpack fishing | sulk" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishSulk.ogg")
+elseif line == "#$#soundpack fishing | retrieve" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishReel.ogg")
+elseif line == "#$#soundpack fishing | land" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishLand.ogg")
+elseif line == "#$#soundpack fishing | tire" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishReel.ogg")
+elseif line == "#$#soundpack fishing | jump" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishLeap.ogg")
+elseif line == "#$#soundpack fishing | run" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/LineDrag.ogg")
+elseif line == "#$#soundpack fishing | strike" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/SetHook.ogg")
+elseif line == "#$#soundpack fishing | miss" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/HookSlip.ogg")
+elseif line == "#$#soundpack fishing | snap" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/LineSnap.ogg")
+elseif line == "#$#soundpack fishing | nibble" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/LineTwitch.ogg")
+elseif line == "#$#soundpack fishing | cover" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/FishCover.ogg")
+elseif line == "#$#soundpack fishing | cast" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/Cast"..math.random(1, 2)..".ogg")
+
 else
 -- Trigger line is unknown. 
 -- Display it for debugging by uncommenting the next line,
