@@ -2,6 +2,7 @@
 ## Version 26.0.4 (in Development)
 
 * spreport now is more particular about what it asks for to ensure we get the info we need without having to chase people. [#147](https://github.com/stickbear2015/prometheus/issues/147)
+* fishing now has sounds! Go forth and fish! [#150](https://github.com/stickbear2015/prometheus/issues/150)
 
 
 ## Version 26.0.3
