@@ -498,7 +498,10 @@ function Combat_ClutchInHand(name, line, wildcards)
   CurrentCombatSound = PlayCombatSound("Ground/Wield"..math.random(1, 5)..".ogg")
 end
 
--- * tuck*away *
+-- ^(.+) tucks? away (.+) hands?\.\)?$
+-- Only the game's own lines, such as "You tuck away everything in your hands." or
+-- "Someone tucks away  a scanner that was in her left hand." Room descriptions
+-- that say "tucked away" must not play the sound.
 function Combat_TuckAway(name, line, wildcards)
   CurrentCombatSound = PlayCombatSound("Ground/Unwield.ogg")
 end
