@@ -7,7 +7,7 @@
 
 <trigger
   enabled="y"
-  match="^Wait (\d+) (seconds?|minutes?)\.$"
+  match="^Wait (\d+) (seconds?|minutes?)(?: and (\d+) seconds?)?\.$"
   regexp="y"
   sequence="100"
   script="Refusals_WaitSecondsMinutes"

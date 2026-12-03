@@ -71,13 +71,18 @@ function General_RoundtimeFixed(name, line, wildcards)
   end
 end
 
--- ^(\d+) (second|minute) (stun|round)time\.$
+-- ^(\d+) (seconds?|minutes?)(?: and (\d+) seconds?)? (stun|round)time\.$
+-- "4 seconds roundtime.", "1 minute roundtime." or "1 minute and 20 seconds roundtime." (#153:
+-- plurals and minutes with seconds never matched before).
 function General_SecondMinuteStunRoundTime(name, line, wildcards)
   if (ConfigTable.Settings.Roundtime == 1) then
+    local seconds = tonumber(wildcards[1]) or 0
     if (string.match(wildcards[2], "minute")) then
-      DoAfterSpecial((tonumber(wildcards[1]) * 60), 'CurrentGlobalSound = PlayGlobalSound("General/Misc/Roundtime.ogg")', sendto.script)
-    elseif (string.match(wildcards[2], "second")) then
-      DoAfterSpecial(wildcards[1], 'CurrentGlobalSound = PlayGlobalSound("General/Misc/Roundtime.ogg")', sendto.script)
+      seconds = seconds * 60
+    end
+    seconds = seconds + (tonumber(wildcards[3]) or 0)
+    if seconds > 0 then
+      DoAfterSpecial(seconds, 'CurrentGlobalSound = PlayGlobalSound("General/Misc/Roundtime.ogg")', sendto.script)
     end
   end
 end
