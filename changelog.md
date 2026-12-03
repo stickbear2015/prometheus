@@ -1,6 +1,9 @@
 # Prometheus Soundpack Changes:
 ## Version 26.0.4 (in Development)
 
+* spreport now is more particular about what it asks for to ensure we get the info we need without having to chase people. [#147](https://github.com/stickbear2015/prometheus/issues/147)
+
+
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
 
