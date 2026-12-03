@@ -19,11 +19,21 @@
 
 local Path = require("pl.path")
 
+-- Shown while spdebug is on; written quietly to the update log while an update installs and
+-- the soundpack reloads (UpdateLogging, issue #138, see updater.lua).
+local function debugging()
+  return SoundpackDebug or UpdateLogging
+end
+
 local function report(text)
   if SoundpackDebug then
     Note("[debug] " .. text)
   end
+  if UpdateLogging then
+    UpdateLog_Write("[debug] " .. text)
+  end
 end
+Debug_Report = report
 
 -- Which file each playing sound is, so stops can name it; and the room ambiance now playing,
 -- with the game line that started it, for "spdebug now".
@@ -83,7 +93,7 @@ for _, name in ipairs(names) do
   -- The line goes in the note too, since many lines are hidden by their trigger and
   -- a tester would otherwise have nothing to copy into a report.
   _G[name] = function(trigger_name, line, ...)
-    if SoundpackDebug then
+    if debugging() then
       report("trigger " .. name .. ": " .. tostring(line) .. (hides(name) and " (hidden)" or ""))
     end
     return f(trigger_name, line, ...)
@@ -109,7 +119,7 @@ local function wrap_sound(function_name, setting, kind, subfolder, volume)
         room = { id = id, file = shown, line = last_game_line, at = os.date("%I:%M:%S %p") }
       end
     end
-    if SoundpackDebug then
+    if debugging() then
       local why = ""
       if ConfigTable.Settings[setting] ~= 1 then
         why = " (" .. kind .. " sounds are off)"
@@ -130,7 +140,7 @@ wrap_sound("PlayCombatSound", "CombatSounds", "combat", "Combat/", "CombatVolume
 -- Stops: only a sound that was still playing.
 local stop_sound = StopSound
 function StopSound(id, ...)
-  if SoundpackDebug and tonumber(id) and Audio.isPlaying(id) == 1 then
+  if debugging() and tonumber(id) and Audio.isPlaying(id) == 1 then
     report("stop: " .. (playing[id] or ("sound " .. tostring(id))))
   end
   if id ~= nil then
@@ -155,7 +165,7 @@ do
 end
 local on_oob = OnOOBmsg
 function OnOOBmsg(name, line, ...)
-  if SoundpackDebug then
+  if debugging() then
     local handled = known[line] or (string.match(line, "skills") and string.match(line, "improve"))
     report("game: " .. tostring(line) .. (handled and "" or " (not handled)"))
   end
@@ -170,7 +180,7 @@ end
 local do_after_special = DoAfterSpecial
 function DoAfterSpecial(seconds, what, send_to, ...)
   if send_to == sendto.script and type(what) == "string" then
-    what = "if SoundpackDebug then Note(" .. string.format("%q", "[debug] timer: " .. what) .. ") end " .. what
+    what = "Debug_Report(" .. string.format("%q", "timer: " .. what) .. ") " .. what
   end
   return do_after_special(seconds, what, send_to, ...)
 end
@@ -190,7 +200,7 @@ end
 -- Buffers: every history_add goes through Execute.
 local execute = Execute
 function Execute(command, ...)
-  if SoundpackDebug then
+  if debugging() then
     local buffer = string.match(command, "^history_add ([^=]+)=")
     if buffer then
       report("buffer: " .. buffer)

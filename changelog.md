@@ -15,6 +15,7 @@ This release brings important bug fixes and updates, fixes a couple longstanding
 * the shipwreck detection sound has been replaced, since it sounded just like the computer's announce sound and got lost under it. [#129](https://github.com/stickbear2015/prometheus/issues/129)
 * at player request, the commpipe channel has a new sound. [#131](https://github.com/stickbear2015/prometheus/issues/131)
 * room and ship descriptions that say "tucked away" no longer play the sound for putting away what's in your hands. [#135](https://github.com/stickbear2015/prometheus/issues/135)
+* after an update, the soundpack now properly reloads its new files and says "soundpack reloaded." when it's done. if it ever can't, it tells you to restart MUSHclient, and which file to include if you report it. [#138](https://github.com/stickbear2015/prometheus/issues/138)
 
 ## Version 26.0.2
 this version Brings an updater, all things reports, new sounds and a few under the hood bug fixes found in 26.0.1!
