@@ -382,6 +382,8 @@ elseif line == "#$#soundpack fishing | lightning" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/Thunder"..math.random(1, 4)..".ogg")
 elseif line == "#$#soundpack fishing | tournament" then
 CurrentGlobalSound = PlayGlobalSound("General/Fishing/Tournament.ogg")
+elseif line == "#$#soundpack fishing | bite" then
+CurrentGlobalSound = PlayGlobalSound("General/Fishing/Bite"..math.random(1, 2)..".ogg")
 
 else
 -- Trigger line is unknown. 
