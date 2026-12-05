@@ -95,7 +95,7 @@
 
 <trigger
   enabled="y"
-  match="^(\d+) (second|minute) (stun|round)time\.$"
+  match="^(\d+) (seconds?|minutes?)(?: and (\d+) seconds?)? (stun|round)time\.$"
   regexp="y"
   sequence="100"
   script="General_SecondMinuteStunRoundTime"
