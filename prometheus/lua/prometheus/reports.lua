@@ -206,7 +206,10 @@ function Reports_Send()
   if utils.msgbox("Send it now?", TITLE, "yesno", "?") ~= "yes" then return tell("Report not sent.") end
 
   tell("Sending your report.")
-  local request = { op = "send", kind = kind, title = title, details = details, game_output = output, email = email }
+  -- The full build and its commit go with the report for staff (Kendal, 2026-12-04); the updater
+  -- adds pack_version itself.
+  local request = { op = "send", kind = kind, title = title, details = details, game_output = output, email = email,
+    pack_build = GetVariable("build") or "", pack_commit = GetVariable("commit") or "" }
   if problem then
     request.problem = problem.code
     if problem.field then request[problem.field] = extra end
