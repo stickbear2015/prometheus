@@ -67,7 +67,7 @@ Type: dirifempty; Name: "{app}\mushclient\updater"
 	Source: "prometheus\*"; DestDir: "{app}\mushclient"; Excludes: "Config.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
   Source: "prometheus\logs\*"; DestDir: "{app}\mushclient\logs"; Flags: onlyifdoesntexist ignoreversion recursesubdirs createallsubdirs
   Source: "changelog.html"; DestDir: "{app}"; Flags: ignoreversion
-
+Source: "C:\code\git-src\prometheus-release-tool\release-builds\build.info"; DestDir: "{app}\mushclient"; Flags: ignoreversion
 
 [Icons]
 ; Start Menu shortcuts
