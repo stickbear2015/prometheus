@@ -10,3 +10,6 @@ temp-logs/
 # The folder itself stays (MUSHclient writes its log there), kept by .gitkeep.
 prometheus/logs/*
 !prometheus/logs/.gitkeep
+
+# Made by the release tool for each build; never kept in the repo.
+prometheus/build.info
