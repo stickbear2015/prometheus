@@ -29,6 +29,7 @@ end
 
 -- ^\#\$\#mcp version\: 2\.1 to\: 2\.1$
 function System_McpVersionTo(name, line, wildcards)
+  Pack_Version()
   Execute("#$#register_soundpack Mush Soundpack | "..GetVariable("version"))
   -- Check for soundpack updates quietly once you're in (issue #14); it only speaks up if
   -- there's something to install.
