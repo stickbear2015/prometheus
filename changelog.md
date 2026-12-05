@@ -6,6 +6,7 @@ This version brings fishing sounds, an updated reporting system, and a few under
 * fishing now has sounds! Go forth and fish! [#150](https://github.com/stickbear2015/prometheus/issues/150)
 * the roundtime sound now plays for every roundtime, "wait 1 minute and 20 seconds" now plays the cancel sound too. [#153](https://github.com/stickbear2015/prometheus/issues/153)
 * the soundpack now shows a build number after its version, like 26.0.4.1, when you connect and when you type version, so you can tell exactly which build you have. reports send it too, so I know what you were running when something broke. [#172](https://github.com/stickbear2015/prometheus/issues/172)
+* the updater now says the full build number too, like 26.0.4.2, when it offers an update and when it finishes, and tells you which build you have now. [#172](https://github.com/stickbear2015/prometheus/issues/172)
 
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
