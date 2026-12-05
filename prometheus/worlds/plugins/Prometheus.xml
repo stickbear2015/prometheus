@@ -154,7 +154,7 @@ end
 <alias match="^readme$" omit_from_log="y" omit_from_output="y" regexp="y" enabled="y" ignore_case="y" send_to="12" sequence="100">
 <send>Execute("sphelp readme")</send></alias>
 <alias match="^changelog$" omit_from_log="y" omit_from_output="y" regexp="y" enabled="y" ignore_case="y" send_to="12" sequence="100">
-<send>Execute("sphelp changelog")</send></alias>
+<send>Pack_Changelog()</send></alias>
 <alias match="^version$" omit_from_command_history="y" omit_from_log="y" omit_from_output="y" regexp="y" enabled="y" ignore_case="y" send_to="12" sequence="100">
 <send>
 -- local origin = Path.getmtime(Workspace.."version.info")

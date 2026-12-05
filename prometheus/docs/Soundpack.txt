@@ -55,7 +55,7 @@ Other Commands:
 * readme
   Shows this readme file in a Notepad window.
 * changelog
-  Shows the changelog file in a Notepad window.
+  Opens the changelog in your web browser.
 * hotkeys:
   Displays all available keys in the soundpack.
 * spdebug:
