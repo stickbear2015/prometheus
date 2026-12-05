@@ -8,6 +8,7 @@ This version brings fishing sounds, an updated reporting system, and a few under
 * the soundpack now shows a build number after its version, when you connect and when you type version. [#172](https://github.com/stickbear2015/prometheus/issues/172)
 * the updater now says the full build number too. [#172](https://github.com/stickbear2015/prometheus/issues/172)
 * spupdate no longer fails with "the website said 404", and one spupdate now does the whole update. [#178](https://github.com/stickbear2015/prometheus/issues/178)
+* the version command now actually shows the right build even after an update. [#183](https://github.com/stickbear2015/prometheus/issues/183)
 
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
