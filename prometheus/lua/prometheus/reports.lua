@@ -208,8 +208,9 @@ function Reports_Send()
   tell("Sending your report.")
   -- The full build and its commit go with the report for staff (Kendal, 2026-12-04); the updater
   -- adds pack_version itself.
+  local build, commit = Pack_Version()
   local request = { op = "send", kind = kind, title = title, details = details, game_output = output, email = email,
-    pack_build = GetVariable("build") or "", pack_commit = GetVariable("commit") or "" }
+    pack_build = build or "", pack_commit = commit or "" }
   if problem then
     request.problem = problem.code
     if problem.field then request[problem.field] = extra end

@@ -160,7 +160,7 @@ end
 -- local origin = Path.getmtime(Workspace.."version.info")
 -- local date = os.date("%B %d, %Y", origin)
 -- local days = RoundNumber((os.time(os.date("!*t")) - origin)) / 86400, 0)
-Note("MUSHClient Soundpack Version: "..GetVariable("build")..".")
+Note("MUSHClient Soundpack Version: "..(Pack_Version())..".")
 -- if (days > 1) then
 -- Note("Released on "..date.." ("..tostring(days).." days ago).")
 -- end
