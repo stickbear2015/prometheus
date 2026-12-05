@@ -5,7 +5,7 @@ function OnPluginConnect()
   if (ConfigTable.Settings.Music == 1) then
     CurrentGlobalSound = PlayGlobalSound("Music/"..math.random(1, 63)..".ogg")
   end
-  Note("Soundpack Version "..GetVariable("build")..".")
+  Note("Soundpack Version "..(Pack_Version())..".")
   SetOption("send_keep_alives", 1)
 end
 
@@ -21,7 +21,7 @@ function OnPluginInstall()
   if Path.exists("Config.txt") then
     LoadConfig()
   else
-    utils.msgbox("The Mush soundpack version "..GetVariable("build").." for Prometheus is now ready. Thanks for using!", "Congratulations", "ok", "!", 1)
+    utils.msgbox("The Mush soundpack version "..(Pack_Version()).." for Prometheus is now ready. Thanks for using!", "Congratulations", "ok", "!", 1)
     SaveConfig()
   end
   -- If MUSHclient was just restarted by an update, say how it went (issue #14). A moment
