@@ -48,4 +48,22 @@ end
 
 Pack_Version()
 
+-- The changelog command (Kendal, 2026-12-05): opens changelog.html in the player's browser.
+-- The installer puts it in the folder above MUSHclient and the updater keeps it up to date.
+-- docs\changelog.txt stopped at 25.2.1, so the old sphelp page was out of date.
+local CHANGES_PAGE = "https://stickbear.me/prometheus/changes.php"
+
+function Pack_Changelog()
+  local folder = GetInfo(66):gsub("[^\\/]+[\\/]$", "")
+  local page = folder.."changelog.html"
+  local f = io.open(page, "r")
+  if f then
+    f:close()
+    Note("Opening the changelog.")
+    local ok = utils.shellexecute(page, "", folder, "open", 1)
+    if ok then return end
+  end
+  Note("The changelog couldn't be opened. You can read it at "..CHANGES_PAGE)
+end
+
 function getAudio() return Audio end
