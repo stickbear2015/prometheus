@@ -3,7 +3,7 @@
 Used from short one-off scripts, for example:
 
     from edit_triggers import Pack
-    pack = Pack(r"C:\\code\\git-src\\prometheus\\prometheus")
+    pack = Pack(r"C:\\code\\prometheus\\prometheus")
     pack.remove_trigger("You press a button.")
     pack.set_attr("You press a button.", "sequence", "90")
 
