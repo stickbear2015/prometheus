@@ -304,6 +304,24 @@ function General_YouBeginYourJourneyTowards(name, line, wildcards)
   end
 end
 
+-- A room title like [Rocky Planet 4788398; Ocean] (issue #195). The full-size rocky planets
+-- send only the general rocky planet line, or none, for these places, so pick the sound from
+-- the name. Where the game already sends the proper line, that sound is on and nothing changes.
+local PlaceSounds = {
+  ["Ocean"] = "Misc/Ocean.ogg",
+  ["A Small Lake"] = "Misc/Lake.ogg",
+  ["Mining Area"] = "Misc/Cave.ogg",
+}
+
+function General_PlaceRoomTitle(name, line, wildcards)
+  local file = PlaceSounds[wildcards[1]]
+  if file and CurrentRoomFile ~= file then
+    StopSound(CurrentRoomSound)
+    CurrentRoomSound = PlayRoomSound(file)
+    RiverPlaying = false
+  end
+end
+
 -- You arrive at *.
 function General_YouArriveAt(name, line, wildcards)
   CurrentGlobalSound = PlayGlobalSound("General/Misc/SpeedwalkDestination.ogg")
