@@ -92,6 +92,7 @@ function ToggleRoomSounds()
   if (ConfigTable.Settings.RoomSounds == 1) then
     ConfigTable.Settings.RoomSounds = 0
     StopSound(CurrentRoomSound)
+    CurrentRoomFile = nil
     Execute("tts_interrupt Room sounds disabled.")
   elseif (ConfigTable.Settings.RoomSounds == 0) then
     ConfigTable.Settings.RoomSounds = 1

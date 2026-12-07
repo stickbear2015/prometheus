@@ -10,8 +10,12 @@ function PlayGlobalSound(file, pan)
   end
 end
 
+-- CurrentRoomFile is the room sound playing now (as passed in), or nil. Used by
+-- General_PlaceRoomTitle so it doesn't restart a sound that's already on (issue #195).
 function PlayRoomSound(file)
+  CurrentRoomFile = nil
   if (ConfigTable.Settings.RoomSounds == 1) then
+    CurrentRoomFile = file
     if not Path.isabs(file) then
       file = SoundFolder.."Rooms/"..file
     end
