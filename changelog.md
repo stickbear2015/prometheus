@@ -10,6 +10,7 @@ This version brings fishing sounds, an updated reporting system, and a few under
 * spupdate no longer fails with "the website said 404", and one spupdate now does the whole update. [#178](https://github.com/stickbear2015/prometheus/issues/178)
 * the version command now actually shows the right build even after an update. [#183](https://github.com/stickbear2015/prometheus/issues/183)
 * the changelog command now opens the full, up to date changelog in your web browser. [#186](https://github.com/stickbear2015/prometheus/issues/186)
+* on rocky planets where this applies, the  stream sound no longer keeps playing after you walk out of a stream.  [#189](https://github.com/stickbear2015/prometheus/issues/189)
 
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
