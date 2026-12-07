@@ -373,7 +373,7 @@
 
 <trigger
   enabled="y"
-  match="^\[&quot;?.+; (Ocean|A Small Lake|Mining Area)&quot;?\]$"
+  match="^\[&quot;?.+; (Ocean|A Small Lake|Mining Area|Dig Site)&quot;?\]$"
   regexp="y"
   keep_evaluating="y"
   sequence="100"
