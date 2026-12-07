@@ -148,7 +148,9 @@ elseif line == "#$#soundpack ambiance | planet | outside | misc" then
 StopSound(CurrentRoomSound)
 CurrentRoomSound = PlayRoomSound("Planet/MiscOut.ogg")
 -- Bigger rocky planets name their terrain instead (issue #100, Kendal's choice of sounds).
-elseif line == "#$#soundpack ambiance | planet | outside | rocky planet" then
+-- Stepping out of a stream sends plain "rocky" (issue #189), so the river stops there too.
+elseif line == "#$#soundpack ambiance | planet | outside | rocky planet"
+    or line == "#$#soundpack ambiance | planet | outside | rocky" then
 StopSound(CurrentRoomSound)
 CurrentRoomSound = PlayRoomSound("Planet/MiscOut.ogg")
 elseif line == "#$#soundpack ambiance | planet | outside | volcano" then
