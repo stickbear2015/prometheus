@@ -295,6 +295,13 @@ end
 -- You begin your journey towards *.
 function General_YouBeginYourJourneyTowards(name, line, wildcards)
   CurrentGlobalSound = PlayGlobalSound("General/Misc/SpeedwalkStart.ogg")
+  -- The game sends no ambiance on the way, so a river you start in would play until you arrive
+  -- (issue #192). Switch to the planet sound; the arrival line sets the right one at the end.
+  if RiverPlaying then
+    StopSound(CurrentRoomSound)
+    CurrentRoomSound = PlayRoomSound("Planet/MiscOut.ogg")
+    RiverPlaying = false
+  end
 end
 
 -- You arrive at *.

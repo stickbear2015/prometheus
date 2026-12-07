@@ -1,5 +1,11 @@
 function OnOOBmsg (name, line, wildcards)
 
+-- Every ambiance line changes the room sound, so the river is only playing after its own line.
+-- Journeys send no ambiance until you arrive (issue #192), so General_YouBeginYourJourneyTowards needs to know.
+if line:sub(1, 22) == "#$#soundpack ambiance " then
+RiverPlaying = false
+end
+
 -- Ground combat sounds.
 if line == "#$#soundpack combat | ground | sniper | draw" then
 CurrentGlobalSound = PlayGlobalSound("Combat/Ground/DrawSniper.ogg")
@@ -204,6 +210,7 @@ CurrentRoomSound = PlayRoomSound("Misc/Lake.ogg")
 elseif line == "#$#soundpack ambiance | planet | outside | river" then
 StopSound(CurrentRoomSound)
 CurrentRoomSound = PlayRoomSound("Misc/River.ogg")
+RiverPlaying = true
 elseif line == "#$#soundpack ambiance | spacestation | outside | medical" then
 StopSound(CurrentRoomSound)
 CurrentRoomSound = PlayRoomSound("Misc/Medical.ogg")
