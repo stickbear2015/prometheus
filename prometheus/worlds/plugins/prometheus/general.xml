@@ -373,6 +373,15 @@
 
 <trigger
   enabled="y"
+  match="^\[&quot;?.+; (Ocean|A Small Lake|Mining Area)&quot;?\]$"
+  regexp="y"
+  keep_evaluating="y"
+  sequence="100"
+  script="General_PlaceRoomTitle"
+></trigger>
+
+<trigger
+  enabled="y"
   match="You arrive at *."
   sequence="100"
   script="General_YouArriveAt"
