@@ -2,15 +2,37 @@
 ## Version 26.0.4
 This version brings fishing sounds, an updated reporting system, and a few under the hood fixes thanks to your filed reports!
 
+### 26.0.4
 * spreport now is more particular about what it asks for to ensure we get the info we need without having to chase people. [#147](https://github.com/stickbear2015/prometheus/issues/147)
 * fishing now has sounds! Go forth and fish! [#150](https://github.com/stickbear2015/prometheus/issues/150)
 * the roundtime sound now plays for every roundtime, "wait 1 minute and 20 seconds" now plays the cancel sound too. [#153](https://github.com/stickbear2015/prometheus/issues/153)
+
+### Build 26.0.4.1
 * the soundpack now shows a build number after its version, when you connect and when you type version. [#172](https://github.com/stickbear2015/prometheus/issues/172)
+
+### Build 26.0.4.2
 * the updater now says the full build number too. [#172](https://github.com/stickbear2015/prometheus/issues/172)
+
+### Build 26.0.4.3
 * spupdate no longer fails with "the website said 404", and one spupdate now does the whole update. [#178](https://github.com/stickbear2015/prometheus/issues/178)
+
+### Build 26.0.4.4
 * the version command now actually shows the right build even after an update. [#183](https://github.com/stickbear2015/prometheus/issues/183)
+
+### Build 26.0.4.5
 * the changelog command now opens the full, up to date changelog in your web browser. [#186](https://github.com/stickbear2015/prometheus/issues/186)
-* on rocky planets where this applies, the  stream sound no longer keeps playing after you walk out of a stream.  [#189](https://github.com/stickbear2015/prometheus/issues/189)
+
+### Build 26.0.4.6
+* on rocky planets where this applies, the stream sound no longer keeps playing after you walk out of a stream. [#189](https://github.com/stickbear2015/prometheus/issues/189)
+
+### Build 26.0.4.7
+* the stream sound also stops when you leave a stream on a journey, instead of playing until you arrive. [#192](https://github.com/stickbear2015/prometheus/issues/192)
+
+### Build 26.0.4.8
+* on the full-size rocky planets, the ocean, a small lake and the mining area now play the ocean, lake and cave sounds. [#195](https://github.com/stickbear2015/prometheus/issues/195)
+
+### Build 26.0.4.9
+* the landing area sound no longer keeps playing when you set off on a journey, and the dig site now has its own sound. [#198](https://github.com/stickbear2015/prometheus/issues/198)
 
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
