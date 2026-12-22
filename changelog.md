@@ -40,6 +40,9 @@ This version brings fishing sounds, an updated reporting system, and a few under
 ### Build 26.0.4.11
 * the changelog command now opens the new changelog straight after an update, instead of the one from the build before. [#204](https://github.com/stickbear2015/prometheus/issues/204)
 
+### Build 26.0.4.12
+* keyboard sounds no longer play when someone squats down to examine something on the floor. [#207](https://github.com/stickbear2015/prometheus/issues/207)
+
 ## Version 26.0.3
 This release brings important bug fixes and updates, fixes a couple longstanding bugs, a few channels with missing sounds now have sounds and more!
 

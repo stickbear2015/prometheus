@@ -1192,11 +1192,13 @@ end
 
 -- * examine*a *
 function Starship_ExamineA(name, line, wildcards)
+  if string.find(line, " to examine ", 1, true) then return end
   CurrentGlobalSound = PlayGlobalSound("Starship/Computer/Keyboard"..math.random(1, 7)..".ogg")
 end
 
 -- * examine*the *
 function Starship_ExamineThe(name, line, wildcards)
+  if string.find(line, " to examine ", 1, true) then return end
   CurrentGlobalSound = PlayGlobalSound("Starship/Computer/Keyboard"..math.random(1, 7)..".ogg")
 end
 
